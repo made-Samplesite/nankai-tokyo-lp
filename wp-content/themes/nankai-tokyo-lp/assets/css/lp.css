@@ -73,7 +73,7 @@ section.gray{background:var(--bg)}
 
 /* remote steps */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:s}
-.steps div{background:#fff;padding:24px 18px;border-top:3px solid var(--or)}
+.steps>div{background:#fff;padding:24px 18px;border-top:3px solid var(--or)}
 .steps .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:12px;margin-bottom:8px}
 .steps .tk{background:var(--dark);color:#fff}
 .steps .os{background:var(--ye);color:#111}
@@ -211,3 +211,42 @@ footer .copy{font-family:"Montserrat",sans-serif;margin-top:10px}
 .nklt-content{font-size:16px}
 .nklt-content p{margin:0 0 1.2em}
 .nklt-form form{padding:0;border:0;background:none}
+
+/* ---- 2026-11-28 相談型への軸移動 ---- */
+.hero h1{font-size:clamp(28px,4.2vw,46px)}
+.hero-ok{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:720px}
+.hero-ok li{position:relative;padding:10px 14px 10px 40px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:4px;font-size:15px;line-height:1.5}
+.hero-ok li::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:8px;margin-top:-6px;border-left:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg)}
+.hero-ok b{color:var(--or)}
+.btn-lg{font-size:18px;padding:20px 38px}
+@media (max-width:600px){.hero-ok{grid-template-columns:1fr}.btn-lg{font-size:16px;padding:18px 20px}}
+
+/* 実家じまい */
+.jk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.jk div{background:#fff;border:1px solid var(--line2);padding:24px 24px 22px}
+.jk h3{margin:10px 0 6px;font-size:18px;line-height:1.5}
+.jk p{margin:0;font-size:15px;color:var(--sub);line-height:1.8}
+.jk .who{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:12px}
+.jk .w1{background:var(--bg);color:var(--sub)}
+.jk .w2{background:#e8eef7;color:#1d4f91}
+.jk .w3{background:var(--or);color:#fff}
+@media (max-width:900px){.jk{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.jk{grid-template-columns:1fr}}
+.steps .tag+.tag{margin-left:4px}
+
+/* 2列の比較表 */
+.tbl2 thead th{width:41%}
+.tbl2 thead th:first-child{width:18%}
+
+/* エリア：全域 */
+.area p.all{font-size:22px;font-weight:700;color:var(--ink)}
+
+/* フォーム：チェックボックスを押しやすく */
+.nklt-form .wpcf7-checkbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nklt-form .wpcf7-checkbox .wpcf7-list-item{margin:0}
+.nklt-form .wpcf7-checkbox .wpcf7-list-item label{display:block;border:1px solid var(--line2);padding:12px 14px;border-radius:4px;cursor:pointer;line-height:1.5}
+.nklt-form .wpcf7-radio:has(input[name=contact-way]){flex-direction:row}
+.nklt-form .wpcf7-radio:has(input[name=contact-way]) .wpcf7-list-item{flex:1}
+.nklt-form .req.is-off{background:#8b919d}
+@media (max-width:600px){.nklt-form .wpcf7-checkbox{grid-template-columns:1fr}}
+.nklt-form .wpcf7-checkbox .wpcf7-list-item label{font-size:15px;letter-spacing:.02em;padding:12px 10px}

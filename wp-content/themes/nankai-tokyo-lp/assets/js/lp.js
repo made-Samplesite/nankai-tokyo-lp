@@ -1,13 +1,26 @@
 (function () {
-  // 「無料査定」「無料相談」ボタンから来たら、フォームの「ご希望の内容」をあらかじめ選ぶ
-  var WANT = { "査定": "無料査定を依頼したい", "相談": "無料相談をしたい", "両方": "査定と相談の両方" };
+  // 「無料相談」「無料査定」ボタンから来たら、フォームの「ご相談の内容」に印を付ける
+  var WANT = { "査定": "まず価格を知りたい", "相談": "相続した実家について相談したい" };
   document.querySelectorAll("[data-want]").forEach(function (a) {
     a.addEventListener("click", function () {
       var v = WANT[a.getAttribute("data-want")];
       if (!v) return;
-      document.querySelectorAll('input[name="want"]').forEach(function (r) { r.checked = (r.value === v); });
+      document.querySelectorAll('input[name="want[]"]').forEach(function (r) { if (r.value === v) r.checked = true; });
     });
   });
+
+  // 連絡方法に合わせて、電話番号・メールアドレスの「必須／任意」を切り替える
+  function syncNeed() {
+    var c = document.querySelector('input[name="contact-way"]:checked');
+    var way = c ? c.value : "";
+    document.querySelectorAll("[data-need]").forEach(function (s) {
+      var on = s.getAttribute("data-need") === way;
+      s.textContent = on ? "必須" : "任意";
+      s.classList.toggle("is-off", !on);
+    });
+  }
+  document.querySelectorAll('input[name="contact-way"]').forEach(function (r) { r.addEventListener("change", syncNeed); });
+  syncNeed();
 
   // 相談希望日は翌日以降
   var d = new Date(); d.setDate(d.getDate() + 1);
