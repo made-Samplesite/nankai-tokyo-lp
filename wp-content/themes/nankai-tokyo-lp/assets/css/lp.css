@@ -250,3 +250,6 @@ footer .copy{font-family:"Montserrat",sans-serif;margin-top:10px}
 .nklt-form .req.is-off{background:#8b919d}
 @media (max-width:600px){.nklt-form .wpcf7-checkbox{grid-template-columns:1fr}}
 .nklt-form .wpcf7-checkbox .wpcf7-list-item label{font-size:15px;letter-spacing:.02em;padding:12px 10px}
+/* 2026-12-02 対応エリアを大阪府内全域の1枠に */
+.area.area-one{grid-template-columns:1fr;max-width:460px}
+.area-more{margin:14px 0 0;font-size:15px;font-weight:700}
